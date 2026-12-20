@@ -14,11 +14,11 @@ export const Tabs = ({ activeTabId, onTabSelected, tabs }) => {
               data-cy="Tab"
             >
               <a
-                href={`#${currentTab.id.toLowerCase()}`}
+                href={`#${currentTab.id}`}
                 data-cy="TabLink"
                 onClick={() => {
-                  if (currentTab?.id !== activeTabId) {
-                    onTabSelected(`${currentTab?.id}`);
+                  if (currentTab?.id !== selectedTab.id) {
+                    onTabSelected(currentTab?.id);
                   }
                 }}
               >
