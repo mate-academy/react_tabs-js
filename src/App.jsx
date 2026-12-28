@@ -12,25 +12,29 @@ export const tabs = [
 
 export const App = () => {
   const [activeTabId, setActiveTabId] = useState(tabs[0].id);
-  const celectedTab = tabs.find(tab => tab.id === activeTabId);
+  const celectedTab = tabs.find(tab => tab.id === activeTabId) ?? tabs[0];
 
   return (
     <div className="section">
       <h1 className="title">Selected tab is {celectedTab.title}</h1>
-
-      <div data-cy="TabsComponent">
+      <Tabs
+        tabs={tabs}
+        onTabSelected={setActiveTabId}
+        activeTabId={activeTabId}
+      />
+      {/* <div data-cy="TabsComponent">
         <div className="tabs is-boxed">
           <Tabs
             tabs={tabs}
             onTabSelected={setActiveTabId}
-            activeTab={activeTabId}
+            activeTabId={activeTabId}
           />
         </div>
 
         <div className="block" data-cy="TabContent">
           {celectedTab.content}
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };
