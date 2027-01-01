@@ -22,19 +22,6 @@ export const App = () => {
         onTabSelected={setActiveTabId}
         activeTabId={activeTabId}
       />
-      {/* <div data-cy="TabsComponent">
-        <div className="tabs is-boxed">
-          <Tabs
-            tabs={tabs}
-            onTabSelected={setActiveTabId}
-            activeTabId={activeTabId}
-          />
-        </div>
-
-        <div className="block" data-cy="TabContent">
-          {celectedTab.content}
-        </div>
-      </div> */}
     </div>
   );
 };
